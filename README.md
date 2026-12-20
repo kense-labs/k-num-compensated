@@ -1,6 +1,6 @@
 # k-num-compensated
 
-K0180 · 补偿求和 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0180 · 补偿求和 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 双字补偿求和引擎，按基数 1,000,000 将每步误差补偿进位至高位累加器(hi, lo)，消除大数吃小数并验证顺序无关性。
 
@@ -11,7 +11,7 @@ K0180 · 补偿求和 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import num_compensated;`：
 
 ```sh
-k add kense-labs/k-num-compensated --version "^0.1.0"
+k add kense-labs/k-num-compensated --version "^0.1.1"
 k lock
 k audit
 ```
