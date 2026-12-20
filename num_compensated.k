@@ -1,6 +1,6 @@
 namespace num_compensated;
 import std;
-import .internal.core;
+import .internal.num_compensated_core;
 
 struct CompSum {
     hi:    i64 = 0,
@@ -19,7 +19,7 @@ fn sum_stable(vals: const i64[:], out: CompSum&) -> i64 {
     var hi: i64 = 0;
     var lo: i64 = 0;
     for i in vals.len {
-        core::add_split(hi, lo, vals[i]);
+        num_compensated_core::add_split(hi, lo, vals[i]);
     }
     out = CompSum { hi: hi, lo: lo, count: vals.len };
     return 0;

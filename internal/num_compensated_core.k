@@ -1,4 +1,4 @@
-namespace core;
+namespace num_compensated_core;
 import std;
 
 fn add_split(hi: i64&, lo: i64&, x: i64) {
