@@ -8,12 +8,12 @@ struct CompSum {
     count: i64 = 0,
 }
 
-fn compensated_diagnostic(rc: i64) -> const u8[:] {
+inline fn compensated_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "empty input series";
 }
 
-fn sum_stable(vals: const i64[:], out: CompSum&) -> i64 {
+inline fn sum_stable(vals: const i64[:], out: CompSum&) -> i64 {
     out = CompSum { .. };
     if vals.len == 0 { return 1; }
     var hi: i64 = 0;
@@ -25,6 +25,6 @@ fn sum_stable(vals: const i64[:], out: CompSum&) -> i64 {
     return 0;
 }
 
-fn recombine(s: CompSum) -> i64 {
+inline fn recombine(s: CompSum) -> i64 {
     return s.hi * 1000000 + s.lo;
 }
