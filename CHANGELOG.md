@@ -2,6 +2,12 @@
 
 All notable changes to `k-num-compensated` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-21
+
+### Added
+- Added `comp_add`, `comp_merge`, `kahan_sum_f64`, `neumaier_sum_f64`, and `mean_stable` to `num_compensated`.
+- Expanded `tests/e2e.k` and `verification/model.k` to cover all new compensated summation operations.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

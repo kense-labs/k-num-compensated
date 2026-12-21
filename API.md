@@ -3,8 +3,14 @@
 建议导入名为 `num_compensated`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-sum_stable(input, options) -> Result
-compensated_diagnostic(error) -> Diagnostic
+sum_stable(vals: const i64[:], out: CompSum&) -> i64
+recombine(s: CompSum) -> i64
+comp_add(s: CompSum&, x: i64)
+comp_merge(a: CompSum, b: CompSum) -> CompSum
+kahan_sum_f64(vals: const f64[:], out: f64&) -> i64
+neumaier_sum_f64(vals: const f64[:], out: f64&) -> i64
+mean_stable(vals: const i64[:], out: f64&) -> i64
+compensated_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |

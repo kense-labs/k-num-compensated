@@ -30,4 +30,24 @@ fn main() {
             k += 1;
         }
     }
+    // Exercise comp_add, comp_merge, kahan_sum_f64, neumaier_sum_f64, mean_stable
+    var a = num_compensated::CompSum { .. };
+    var b = num_compensated::CompSum { .. };
+    num_compensated::comp_add(a, 1000000);
+    num_compensated::comp_add(b, 500000);
+    let m = num_compensated::comp_merge(a, b);
+    law(k, true, m.count == 2, num_compensated::recombine(m) == 1500000);
+    k += 1;
+    let fseq: f64[4] = [1.0e16, 1.0, -1.0e16, 2.0];
+    var fk: f64 = 0.0;
+    let rck = num_compensated::kahan_sum_f64(fseq[..], fk);
+    law(k, true, rck == 0, rck == 0);
+    k += 1;
+    var fn_: f64 = 0.0;
+    let rcn = num_compensated::neumaier_sum_f64(fseq[..], fn_);
+    law(k, true, rcn == 0, rcn == 0 && fn_ == 3.0);
+    k += 1;
+    var fm: f64 = 0.0;
+    let rcm = num_compensated::mean_stable(pool[..], fm);
+    law(k, true, rcm == 0, rcm == 0 && fm == 0.0);
 }

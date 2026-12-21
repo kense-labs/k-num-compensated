@@ -2,13 +2,13 @@
 
 English | [简体中文](README.zh-CN.md)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![K >= 0.8.5](https://img.shields.io/badge/K-%3E%3D0.8.5-0f766e.svg)](https://github.com/kense-labs/klang) [![Version](https://img.shields.io/badge/version-v0.1.3-1d4ed8.svg)](CHANGELOG.md) [![E2E Coverage](https://img.shields.io/badge/E2E%20Coverage-100.00%25-16a34a.svg)](tests/e2e.k) [![TLC Verified](https://img.shields.io/badge/TLC%201.7.4-PASS%20x2-16a34a.svg)](verification/README.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![K >= 0.8.5](https://img.shields.io/badge/K-%3E%3D0.8.5-0f766e.svg)](https://github.com/kense-labs/klang) [![Version](https://img.shields.io/badge/version-v0.2.0-1d4ed8.svg)](CHANGELOG.md) [![E2E Coverage](https://img.shields.io/badge/E2E%20Coverage-100.00%25-16a34a.svg)](tests/e2e.k) [![TLC Verified](https://img.shields.io/badge/TLC%201.7.4-PASS%20x2-16a34a.svg)](verification/README.md)
 
 **K0180** · Pure-K **补偿求和** library (`基础库 / 精确数值`) for the [Kense K Language Ecosystem](https://github.com/kense-labs/kense/tree/main/ecosystem).
 
 ## Overview
 
-双字补偿求和引擎，按基数 1,000,000 将每步误差补偿进位至高位累加器(hi, lo)，消除大数吃小数并验证顺序无关性。
+双字补偿求和引擎(`sum_stable`/`comp_add`/`comp_merge`/`mean_stable`)及 Kahan/Neumaier 浮点补偿求和(`kahan_sum_f64`/`neumaier_sum_f64`)，消除大数吃小数并保持顺序无关性。
 
 ## Architecture
 

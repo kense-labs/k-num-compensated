@@ -24,5 +24,19 @@ fn main() {
     let carry_seq: i64[2] = [600000, 600000];
     assert(num_compensated::sum_stable(carry_seq[..], s1) == 0 && s1.hi == 1 && s1.lo == 200000);
     assert(num_compensated::compensated_diagnostic(0) == "ok");
+
+    // 05: comp_add, comp_merge, kahan_sum_f64, neumaier_sum_f64, mean_stable
+    var acc = num_compensated::CompSum { .. };
+    num_compensated::comp_add(acc, 1000000);
+    num_compensated::comp_add(acc, 500000);
+    let merged = num_compensated::comp_merge(acc, s1);
+    assert(merged.count == 4 && num_compensated::recombine(merged) == 2700000);
+    let fseq: f64[4] = [1.0e16, 1.0, -1.0e16, 2.0];
+    var fk: f64 = 0.0;
+    var fn_: f64 = 0.0;
+    assert(num_compensated::kahan_sum_f64(fseq[..], fk) == 0);
+    assert(num_compensated::neumaier_sum_f64(fseq[..], fn_) == 0 && fn_ == 3.0);
+    var fm: f64 = 0.0;
+    assert(num_compensated::mean_stable(carry_seq[..], fm) == 0 && fm == 600000.0);
     print("E2E OK");
 }
